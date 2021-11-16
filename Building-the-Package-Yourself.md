@@ -20,5 +20,3 @@ There should be a built Debian package (a `.deb` file) in your project directory
 > repository cloned on GitHub, GitHub Pages enabled for the `gh-pages` branch,
 > and a [GPG](https://www.gnupg.org/) key. I **can't** and **won't** support any
 > users trying to do this at this time, but _have fun and good luck!_
-
-## Troubleshooting
