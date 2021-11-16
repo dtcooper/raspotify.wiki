@@ -1,6 +1,6 @@
 Raspotify works out of the box and should be discoverable by Spotify Connect on
 your local network, however you can configure it by editing `/etc/default/raspotify`
-which passes arguments to [librespot](https://github.com/librespot-org/librespot).
+which passes arguments to [librespot](https://github.com/librespot-org/librespot). See the [librespot wiki](https://github.com/librespot-org/librespot/wiki/Options) for details.
 
 ```
 # /etc/default/raspotify -- Arguments/configuration for librespot
