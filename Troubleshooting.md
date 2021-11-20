@@ -151,6 +151,18 @@ options snd_soc_core pmdown_time -1
 ```
 Once you reboot and play some sound, the issue should be gone.
 
+##
+
+> *How do I use/enable hardware volume control in `librespot`?
+
+The short answer is you don't if you care about fidelity.
+
+Unless you need some kind of advanced ALSA feature that requires you to use hardware volume control don't use it.
+
+Software volume control in `librespot` in done with 64 bit floating point precision and is objectively better than any and all forms of hardware volume control.
+
+##
+
 > *Other issues*
 
 File an issue and if we get it sorted, I'll add to this list.
