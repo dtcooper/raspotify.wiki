@@ -153,13 +153,21 @@ Once you reboot and play some sound, the issue should be gone.
 
 ##
 
-> *How do I use/enable hardware volume control in `librespot`?
+> *How do I use/enable hardware volume control in `librespot`?*
 
 The short answer is you don't if you care about fidelity.
 
 Unless you need some kind of advanced ALSA feature that requires you to use hardware volume control don't use it.
 
 Software volume control in `librespot` in done with 64 bit floating point precision and is objectively better than any and all forms of hardware volume control.
+
+##
+
+> *I'm using the pipe backend with `snapcast` and the `raspotify` systemd service keeps crashing!*
+
+The provided service file uses best practices to limit the access that `raspotify` has to various system directories as much as possible. 
+
+Avoid using `/tmp/` for your FIFO file. Instead place it somewhere under `/var/run/`.
 
 ##
 
