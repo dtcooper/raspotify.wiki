@@ -163,7 +163,7 @@ Software volume control in `librespot` in done with 64 bit floating point precis
 
 ##
 
-> *I'm using the pipe backend with `snapcast` and the `raspotify` systemd service keeps crashing!*
+> *I'm using the pipe backend with `snapcast` / a `fifo` and the `raspotify` systemd service keeps crashing!*
 
 The provided service file uses best practices to limit the access that `raspotify` has to various system directories as much as possible. 
 
