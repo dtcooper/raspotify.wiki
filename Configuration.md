@@ -46,4 +46,4 @@ which passes arguments to [librespot](https://github.com/librespot-org/librespot
 
 After editing restart the daemon by running: `sudo systemctl restart raspotify`
 
-Please see the [Configuration Migration Page](https://github.com/dtcooper/raspotify/wiki/Configuration-Migration-0.31.4-) to learn how to migrate your setting to version 0.31.4+ if upgrading from an older release.
+Please see the [Configuration Migration Page](https://github.com/dtcooper/raspotify/wiki/Migration-from-older-versions-to-0.31.4-and-beyond) to learn how to migrate your setting to version 0.31.4+ if upgrading from an older release.
