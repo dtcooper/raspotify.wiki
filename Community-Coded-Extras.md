@@ -16,4 +16,4 @@
   
 ### Disclaimer
 
-***<sup>Listed projects are not affiliated with, supported by, maintained by, or endorsed by Raspotify.<br>Use at your own risk. They may break your system and/or kill your cat(s). You have been warned.<br><br>Please direct all questions and issues to the appropriate project maintainer.<br>Issues filed related to 3rd party projects will be closed.</sup>***
+*<sup>Listed projects are not affiliated with, supported by, maintained by, or endorsed by Raspotify.<br>Use at your own risk. They may break your system and/or kill your cat(s). You have been warned.<br><br>Please direct all questions and issues to the appropriate project maintainer.<br>Issues filed related to 3rd party projects will be closed.</sup>*
