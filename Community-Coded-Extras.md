@@ -14,4 +14,4 @@
 > A multiroom audio/music playback, with spotify connect, airplay and bluetooth support
 ***
   
-### ***<sup>These projects have no affiliation with Raspotify, and are only listed here in case a Raspotify user may find them of use. Please note that these projects are not supported or maintained in anyway by Raspotify or that being listed here is in no way an endorsement of listed projects. Use at your own risk.   <br/>Please direct all questions and issues the appropriate project maintainer. Issues filed related to 3rd party projects will be closed.</sup>***
+### ***<sup>These projects have no affiliation with Raspotify, are only listed here in case a Raspotify user may find them of use and are not supported or maintained in anyway by Raspotify.<br><br>Being listed here is in no way an endorsement of listed projects. Use at your own risk.<br><br>Please direct all questions and issues the appropriate project maintainer. Issues filed related to 3rd party projects will be closed.</sup>***
