@@ -132,9 +132,19 @@ defaults.pcm.dmix.format S32_LE
 
 `librespot` doesn't care about the endianness (the `LE` or `BE` at the end) it will take care of that for us.
 
-Valid `librespot` `--format` values are `F64`, `F32`, `S32`, `S24`, `S24_3`, `S16`.
+To set the format to `S32_LE` change:
 
-All we have to do is add `--format S32` to any of the uncommented sections in `/etc/default/raspotify` and we're set!!!
+```
+# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
+#LIBRESPOT_FORMAT="S16"
+```
+
+To:
+
+```
+# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
+#LIBRESPOT_FORMAT="S32"
+```
 
 If you want to get really crazy you can disable volume normalization and volume control and set the initial volume to 100 to approximate bit-perfect as much as possible by uncommenting:
 ```
