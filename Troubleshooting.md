@@ -138,13 +138,25 @@ All we have to do is add `--format S32` to any of the uncommented sections in `/
 
 If you want to get really crazy you can disable volume normalization and volume control and set the initial volume to 100 to approximate bit-perfect as much as possible by uncommenting:
 ```
-#VOLUME_ARGS="--enable-volume-normalisation --volume-ctrl linear --initial-volume=100"
+# Initial volume in % from 0 - 100.
+# Defaults to 50 For the alsa mixer: the current volume.
+#LIBRESPOT_INITIAL_VOLUME="50"
+
+# Volume control scale type {cubic|fixed|linear|log}.
+# Defaults to log.
+#LIBRESPOT_VOLUME_CTRL="log"
 ```
 
 And changing it to:
 
 ```
-#VOLUME_ARGS="--volume-ctrl fixed --initial-volume=100"
+# Initial volume in % from 0 - 100.
+# Defaults to 50 For the alsa mixer: the current volume.
+#LIBRESPOT_INITIAL_VOLUME="100"
+
+# Volume control scale type {cubic|fixed|linear|log}.
+# Defaults to log.
+#LIBRESPOT_VOLUME_CTRL="fixed"
 ```
 
 ##
