@@ -1,5 +1,5 @@
 Raspotify works out of the box and should be discoverable by Spotify Connect on
-your local network, however you can configure it by editing the Raspotify's config file.
+your local network, however you can configure it by editing Raspotify's config file.
 which passes arguments to [librespot](https://github.com/librespot-org/librespot). See the [librespot wiki](https://github.com/librespot-org/librespot/wiki/Options) for details and the [Troubleshooting](https://github.com/dtcooper/raspotify/wiki/Troubleshooting) section of this wiki for troubleshooting and audio setup tips.
 
 Pre version 0.31.4:
