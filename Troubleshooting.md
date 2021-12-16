@@ -152,11 +152,11 @@ And changing it to:
 ```
 # Initial volume in % from 0 - 100.
 # Defaults to 50 For the alsa mixer: the current volume.
-#LIBRESPOT_INITIAL_VOLUME="100"
+LIBRESPOT_INITIAL_VOLUME="100"
 
 # Volume control scale type {cubic|fixed|linear|log}.
 # Defaults to log.
-#LIBRESPOT_VOLUME_CTRL="fixed"
+LIBRESPOT_VOLUME_CTRL="fixed"
 ```
 
 ##
