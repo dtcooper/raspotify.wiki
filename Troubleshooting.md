@@ -143,7 +143,7 @@ To:
 
 ```
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
-#LIBRESPOT_FORMAT="S32"
+LIBRESPOT_FORMAT="S32"
 ```
 
 If you want to get really crazy you can disable volume normalization and volume control and set the initial volume to 100 to approximate bit-perfect as much as possible by uncommenting:
