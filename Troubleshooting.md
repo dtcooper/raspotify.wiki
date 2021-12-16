@@ -1,3 +1,11 @@
+> *I just updated Raspotify and now none of my settings from `/etc/default/raspotify` work anymore!*
+
+Version 0.31.4 introduces breaking changes to the Raspotify Package.
+
+Please see the [wiki for details](https://github.com/dtcooper/raspotify/wiki/Migration-from-older-versions-to-0.31.4-and-beyond).
+
+##
+
 > *My volume on Spotify is 100% and it's still too quiet!*
 
 Have you tried turning the volume up using the command `alsamixer`?
