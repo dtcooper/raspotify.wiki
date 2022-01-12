@@ -99,7 +99,7 @@ ctl.btheadset {
 Another way to resolve any issues to install `pi-btaudio` alongside with `raspotify`: https://github.com/bablokb/pi-btaudio
 (remove pulseaudio if you have it).
 
-If you are using Bullseye you absolutely must have installed the packages `bluealsa python-dbus python-gobject` beforehand. The pi-btaudio doesn't handle the case that some of these packages are not in the official repositories anymore and will break your bluetooth configuration.
+If you are using Bullseye you absolutely must have installed the packages `bluealsa python-dbus python-gobject` beforehand. The pi-btaudio install script doesn't handle the case that some of these packages are not in the official repositories anymore and will break your bluetooth configuration.
 
 ### Uninstalling
 
