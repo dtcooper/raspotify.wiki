@@ -59,6 +59,7 @@ using the PulseAudio Volume Control on Raspberry Pi Desktop Panel.
 ### Play via Bluetooth Speaker without Raspberry Pi Desktop
 
 #### via asound.conf
+You need to have bluealsa installed for this. It is not available in the Bullseye repositories, so you need to build it from source yourself or need to get it from somewhere else.
 
 1. Edit `/etc/asound.conf`:
 `> vim /etc/asound.conf
@@ -98,6 +99,7 @@ ctl.btheadset {
 Another way to resolve any issues to install `pi-btaudio` alongside with `raspotify`: https://github.com/bablokb/pi-btaudio
 (remove pulseaudio if you have it).
 
+If you are using Bullseye you absolutely must have installed the packages `bluealsa python-dbus python-gobject` beforehand. The pi-btaudio doesn't handle the case that some of these packages are not in the official repositories anymore and will break your bluetooth configuration.
 
 ### Uninstalling
 
