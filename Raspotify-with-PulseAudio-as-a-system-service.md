@@ -1,6 +1,6 @@
 This is a very basic guide on how to set up your Raspberry Pi as a headless unit, running PulseAudio as a system service.
 
-As an extra, we will configure a network audio sink, so you will be able to send audio to your Raspberry and have it play over connected devices.
+As an extra, we will configure a network audio sink, so you will be able to send audio to your Raspberry Pi and have it play over connected devices.
 
 PulseAudio will be running as a system service, which is [not recommended](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/WhatIsWrongWithSystemWide/), but should be OK in this use case.
 
@@ -10,14 +10,14 @@ For this setup we are using a Raspberry Pi with a HifiBerry DAC+ Pro. If you are
 
 **NOTE:** With this setup it is possible to play audio using your Linux desktop Spotify client, but have it come out of your Raspberry Pi.
 In this case, you are **not using Raspotify**, and audio quality will depend on your local network conditions.
-If, for example, the Raspberry is on the wired network and the computer is connected over WiFi, audio can drop out or lose sync if you are playing a video file.
+If, for example, the Raspberry Pi is on the wired network and the computer is connected over WiFi, audio can drop out or lose sync if you are playing a video file.
 
 For best Spotify playback, always select Raspotify as an output device **from inside your Spotify app**.
 
 
 ## Setup Raspberry OS and install PulseAudio
 
-[Setup RaspberryOS](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system), using the lite system image. Remember to enable SSH access (and setup a fixed IP address), as we are running [headless](https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-headless-raspberry-pi).
+[Setup Raspberry OS](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system), using the lite system image. Remember to enable SSH access (and setup a fixed IP address), as we are running [headless](https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-headless-raspberry-pi).
 
 [Update](https://www.raspberrypi.com/documentation/computers/os.html#updating-and-upgrading-raspberry-pi-os) all the packages and go through the [basic configuration](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config).
 
@@ -80,7 +80,7 @@ Also, in **/etc/pulse/system.pa**, we will set:
 Now we can `sudo systemctl enable pulseaudio.service` and `sudo systemctl start pulseaudio.service`.
 
 
-At this point, you can go to another device running PulseAudio, start `paprefs` and enable `Make discoverable PulseAudio network sound devices available locally`. Your PulseAudio sink on the Raspberry should be visible and available as a sink next to the current ones.
+At this point, you can go to another device running PulseAudio, start `paprefs` and enable `Make discoverable PulseAudio network sound devices available locally`. Your PulseAudio sink on the Raspberry Pi should be visible and available as a sink next to the current ones.
 
 ## Install Raspotify
 
@@ -100,9 +100,3 @@ Sources and further reading:
 [systemd definition for pulseaudio in system-mode (example for archlinux).](https://gist.github.com/awidegreen/6003640)
 
 [Pulseaudio as system-wide systemd service](https://unix.stackexchange.com/questions/338687/pulseaudio-as-system-wide-systemd-service)
-
-
-
-
-
-
