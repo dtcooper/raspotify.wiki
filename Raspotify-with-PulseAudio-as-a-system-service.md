@@ -1,4 +1,4 @@
-This is a very basic guide on how to set up your Raspberry as a headless unit, running PulseAudio as a system service.
+This is a very basic guide on how to set up your Raspberry Pi as a headless unit, running PulseAudio as a system service.
 
 As an extra, we will configure a network audio sink, so you will be able to send audio to your Raspberry and have it play over connected devices.
 
@@ -6,16 +6,16 @@ PulseAudio will be running as a system service, which is [not recommended](https
 
 The guide will not cover detailed audio subsystem, sound quality or system security settings.
 
-For this setup we are using a RaspberryPi with a HifiBerry DAC+ Pro. If you are using a different audio device, consult relevant documentation.
+For this setup we are using a Raspberry Pi with a HifiBerry DAC+ Pro. If you are using a different audio device, consult relevant documentation.
 
-**NOTE:** With this setup it is possible to play audio using your Linux desktop Spotify client, but have it come out of your Raspberry.
+**NOTE:** With this setup it is possible to play audio using your Linux desktop Spotify client, but have it come out of your Raspberry Pi.
 In this case, you are **not using Raspotify**, and audio quality will depend on your local network conditions.
 If, for example, the Raspberry is on the wired network and the computer is connected over WiFi, audio can drop out or lose sync if you are playing a video file.
 
 For best Spotify playback, always select Raspotify as an output device **from inside your Spotify app**.
 
 
-## Setup RaspberryOS and install PulseAudio
+## Setup Raspberry OS and install PulseAudio
 
 [Setup RaspberryOS](https://www.raspberrypi.com/documentation/computers/getting-started.html#installing-the-operating-system), using the lite system image. Remember to enable SSH access (and setup a fixed IP address), as we are running [headless](https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-headless-raspberry-pi).
 
