@@ -1,0 +1,30 @@
+All that's required is [Docker](https://www.docker.com/) on a \*nix system with
+[git](https://git-scm.com/) and [Make](https://www.gnu.org/software/make/). Packages
+can be built on any amd64 platform that runs docker.
+
+```bash
+git clone https://github.com/dtcooper/raspotify
+cd raspotify
+```
+
+Build just the `armhf` package.
+```bash
+make armhf
+```
+
+Build just the `arm64` package.
+```bash
+make arm64
+```
+
+Build just the `amd64` package.
+```bash
+make amd64
+```
+
+Build all packages.
+```bash
+make
+```
+
+The `.deb` file(s) will be in your project directory.
