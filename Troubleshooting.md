@@ -12,9 +12,9 @@ Have you tried turning the volume up using the command `alsamixer`?
 
 ##
 
-> *My Raspberry Pi does not use my USB sound card!*
+> *My Raspberry Pi does not use my sound card/device!*
 
-Well 1st let's find your DAC (USB sound card) with `aplay`.
+Well 1st let's find your card/device (DAC) with `aplay`.
 
 `aplay -l` should output something that looks like this:
 
