@@ -171,6 +171,8 @@ LIBRESPOT_VOLUME_CTRL="fixed"
 
 ##
 
+[FIXME: This section no longer appears to be correct.]
+
 > *The audio output buzzes a few seconds after audio stops!*
 
 This is likely to be ALSA's Dynamic Audio Power Management (DAPM) shutting down the sound module of your device to save power.
