@@ -203,6 +203,14 @@ Avoid using `/tmp/` for your FIFO file. Instead place it somewhere under `/var/r
 
 ##
 
+> *I put my Spotify username and password in `/etc/raspotify/conf` and now I get a bunch of nag emails from Spotify?*
+
+Unless you have disable zeroconf (mDNS) discovery, `librespot` does not need your Spotify credentials, zeroconf with take care of authentication.
+
+However if you have disabled discovery for whatever reason and you provided your credentials you will also want to enable credential caching so that `librespot` will cache the auth token and not have to login every time you connect. Unless you like nag emails ofc? 
+
+##
+
 > *Other issues*
 
 File an issue and if we get it sorted, I'll add to this list.
