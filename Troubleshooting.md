@@ -14,7 +14,7 @@ Have you tried turning the volume up using the command `alsamixer`?
 
 > *My Raspberry Pi does not use my sound card/device!*
 
-Well 1st let's find your card/device (DAC) with `aplay`.
+Well, 1st let's find your card/device (DAC) with `aplay`.
 
 `aplay -l` should output something that looks like this:
 
@@ -171,23 +171,9 @@ LIBRESPOT_VOLUME_CTRL="fixed"
 
 ##
 
-[FIXME: This section no longer appears to be correct.]
-
-> *The audio output buzzes a few seconds after audio stops!*
-
-This is likely to be ALSA's Dynamic Audio Power Management (DAPM) shutting down the sound module of your device to save power.
-
-If you want to disable this feature, create a file called `snd_soc_core.conf` in `/etc/modprobe.d` with this line in:
-```
-options snd_soc_core pmdown_time -1
-```
-Once you reboot and play some sound, the issue should be gone.
-
-##
-
 > *How do I use/enable hardware volume control in `librespot`?*
 
-The short answer is you don't if you care about fidelity.
+The short answer is, you don't if you care about fidelity.
 
 Unless you need some kind of advanced ALSA feature that requires you to use hardware volume control don't use it.
 
@@ -224,11 +210,11 @@ To this:
 # Disable caching of credentials.
 # Caching of credentials is not necessary so long as
 # LIBRESPOT_DISABLE_DISCOVERY is not set.
-#LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
+# LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
 ```
 
 ##
 
 > *Other issues*
 
-File an issue and if we get it sorted, I'll add to this list.
+File an issue, and if we get it sorted, I'll add to this list.
