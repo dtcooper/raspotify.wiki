@@ -1,3 +1,9 @@
+***FIXME***
+
+These instructions are old and may not work as intended.
+
+##
+
 When running Raspotify with Raspberry Pi Desktop, Raspotify needs to be 
 installed as a user service, rather than a system service.  This causes
 Raspotify to be in the same process as the PulseAudio service, where the 
