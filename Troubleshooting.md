@@ -1,4 +1,4 @@
-## Updating from older versions
+## Updating from older versions/install issues
 
 > *I just updated Raspotify and now none of my settings from `/etc/default/raspotify` work anymore!*
 
