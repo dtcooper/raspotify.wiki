@@ -1,16 +1,22 @@
+## Updating from older versions
+
 > *I just updated Raspotify and now none of my settings from `/etc/default/raspotify` work anymore!*
 
 Version 0.31.4 introduces breaking changes to the Raspotify Package.
 
 Please see the [wiki for details](https://github.com/dtcooper/raspotify/wiki/Migration-from-older-versions-to-0.31.4-and-beyond).
 
-##
+> *I'm trying to update or install and apt tells me that I have unmet dependencies?*
+
+As per the [README](https://github.com/dtcooper/raspotify#readme) Raspotify only supports Debian Stable and other Debian Stable based/compatible OS's. You're more than likely running an out of date OS version.
+
+## Volume issues
 
 > *My volume on Spotify is 100% and it's still too quiet!*
 
 Have you tried turning the volume up using the command `alsamixer`?
 
-##
+## Getting Raspotify to use the sound device of your choice
 
 > *My Raspberry Pi does not use my sound card/device!*
 
@@ -60,7 +66,7 @@ speaker-test -c2 -l1
 
 If you hear noise you're good to go. Your DAC is configured as the default sound device.
 
-##
+## Bit-perfect?
 
 > *I'm an audiophile and I want bit-perfect output!!!*
 
@@ -169,7 +175,7 @@ LIBRESPOT_INITIAL_VOLUME="100"
 LIBRESPOT_VOLUME_CTRL="fixed"
 ```
 
-##
+## Hardware volume control
 
 > *How do I use/enable hardware volume control in `librespot`?*
 
@@ -179,15 +185,24 @@ Unless you need some kind of advanced ALSA feature that requires you to use hard
 
 Software volume control in `librespot` in done with 64 bit floating point precision and is objectively better than any and all forms of hardware volume control.
 
-##
+## Pipes and fifo
 
 > *I'm using the pipe backend with `snapcast` / a `fifo` and the `raspotify` systemd service keeps crashing!*
 
-The provided service file uses best practices to limit the access that `raspotify` has to various system directories as much as possible. 
+The intention of the `raspotify` service is to output directly to a sound device not to pipe to a file or fifo. As such the provided service file uses best practices to limit the access that the `raspotify` service has to various system directories as much as possible which makes it very difficult to use librespot's pipe backend with the `raspotify` service. Issues related to piping to a file or fifo will be closed as invalid as they are out of scope of the intentions of Raspotify. 
+ 
 
-Avoid using `/tmp/` for your FIFO file. Instead place it somewhere under `/var/run/`.
+In the case of snapcast it's probably easier to disable the Raspotify service and just [use the provided librespot binary directly from snapcast](https://github.com/badaix/snapcast/blob/master/doc/configuration.md#librespot). In that case the burden of support shifts to snapcast. All issues related to snapcast and the librespot binary shipped with Raspotify will also be closed as invalid.
 
-##
+ ## onevent scripts
+
+> *My onevent scrpit doesn't work, what gives?*
+
+The provided `raspotify` service file uses best practices to limit the access that the `raspotify` service has to various system directories as much as possible. Much like the pipe backend use case that means that `onevent` scripts are not very useful as they are extremely limited in what they can actually do (basically nothing).
+
+If you wish to use `onevent` scripts with librespot you will need to "roll your own" service file, at which point you will no longer be using Raspotify. All issues related to modified or custom service files will be closed as invalid as they are out of scope of the intentions of Raspotify.  
+
+## Spotify credentials
 
 > *I put my Spotify username and password in `/etc/raspotify/conf` and now I get a bunch of nag emails from Spotify?*
 
@@ -213,8 +228,6 @@ To this:
 # LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
 ```
 
-##
-
-> *Other issues*
+## Other issues
 
 File an issue, and if we get it sorted, I'll add to this list.
