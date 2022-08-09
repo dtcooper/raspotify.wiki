@@ -1,12 +1,13 @@
-# Librespot, and therefore Raspotify, requires a premium account.
-
 ## Updating from older versions/install issues
 
-> *I just updated Raspotify and now none of my settings from `/etc/default/raspotify` work anymore!*
+> *I just updated Raspotify and now none of my settings from `/etc/default/raspotify` work anymore?*
 
 Version 0.31.4 introduces breaking changes to the Raspotify Package.
-
 Please see the [wiki for details](https://github.com/dtcooper/raspotify/wiki/Migration-from-older-versions-to-0.31.4-and-beyond).
+
+> *I've installed Raspotify on a Raspberry Pi v1/Raspberry Pi Zero v1.x and it just keeps crashing?*
+
+[Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0), as mentioned in the [README](https://github.com/dtcooper/raspotify#support-for-armv6-pi-v1-and-pi-zero-v1x-has-been-dropped).
 
 > *I'm trying to update or install and apt tells me that I have unmet dependencies?*
 
@@ -14,7 +15,7 @@ As per the [README](https://github.com/dtcooper/raspotify#readme) Raspotify only
 
 ## Volume issues
 
-> *My volume on Spotify is 100% and it's still too quiet!*
+> *My volume on Spotify is 100% and it's still too quiet?*
 
 Have you tried turning the volume up using the command `alsamixer`?
 
@@ -70,7 +71,7 @@ If you hear noise you're good to go. Your DAC is configured as the default sound
 
 ## Bit-perfect?
 
-> *I'm an audiophile and I want bit-perfect output!!!*
+> *I'm an audiophile and I want bit-perfect output?*
 
 Well, sorry... Spotify doesn't stream lossless audio currently.
 
@@ -198,7 +199,7 @@ In the case of snapcast it's probably easier to disable the Raspotify service an
 
  ## onevent scripts
 
-> *My onevent scrpit doesn't work, what gives?*
+> *My onevent script doesn't work, what gives?*
 
 The provided `raspotify` service file uses best practices to limit the access that the `raspotify` service has to various system directories as much as possible. Much like the pipe backend use case that means that `onevent` scripts are not very useful as they are extremely limited in what they can actually do (basically nothing).
 
