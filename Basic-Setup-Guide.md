@@ -62,7 +62,7 @@ TICK_TIME: ALL
 ### Edit `/etc/asound.conf`. (It may or may not already exist.)
 Choose the highest supported `FORMAT` and desired sampling rate.
 
-To avoid resampling choose 44100 if 44100 is in the `RATE` range.
+To avoid resampling choose `44100` if `44100` is in the `RATE` range.
 
 Add:
 ```
