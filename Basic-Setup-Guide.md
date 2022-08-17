@@ -99,6 +99,11 @@ To:
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
 LIBRESPOT_FORMAT="the actual format you want"
 ```
+For example:
+```
+# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
+LIBRESPOT_FORMAT="S32"
+```
 If you're not limited by data caps or connection speeds you may also want set the audio quality to 320kbps by changing:
 ```
 # Bitrate (kbps) {96|160|320}. Defaults to 160.
