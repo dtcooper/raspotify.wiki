@@ -85,7 +85,7 @@ speaker-test -c2 -l1
 ```
 ## Configure `librespot`
 
-## Edit `/etc/raspotify/conf`
+### Edit `/etc/raspotify/conf`
 
 `librespot` doesn't care about the endianness (the `LE` or `BE` at the end) it will take care of that for us.
 
