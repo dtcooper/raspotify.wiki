@@ -40,6 +40,10 @@ card 2: DAC [JDS Labs Element DAC], device 1: USB Audio [USB Audio #1]
 ```
 aplay -Dhw:"your DACs actual card #" --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
 ```
+For Example:
+```
+aplay -Dhw:0 --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
+```
 Example output:
 ```
 ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
@@ -62,7 +66,7 @@ TICK_TIME: ALL
 ### Edit `/etc/asound.conf`. (It may or may not already exist.)
 Choose the highest supported `FORMAT` and desired sampling rate.
 
-To avoid resampling choose `44100` if `44100` is in the `RATE` range.
+Avoid resampling choosing `44100` if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.
 
 Add:
 ```
@@ -78,8 +82,26 @@ defaults.pcm.card 2
 defaults.pcm.dmix.rate 44100
 defaults.pcm.dmix.format S32_LE
 ```
+### Resampling
+*Skip this if don't* ***need*** *to resample.*
+
+If you ***must*** for *whatever reason* resample install higher quality sample rate converters with: 
+```
+sudo apt install -y --no-install-recommends libasound2-plugins
+```
+List the available sample rate converters with:
+```
+echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
+```
+Choose which sample rate converter to use by adding this to `/etc/asound.conf`:
+```
+defaults.pcm.rate_converter speexrate_medium
+```
+`speexrate_medium` is a good default. Lower spec devices and SBC's may struggle with `speexrate_best`.
 ### Test it
-***Turn your volume down 1st!!!***
+This will play a noise test tone to verify everything is configured correctly.
+
+ ***Turn your volume down to a reasonable level 1st!!!***
 ```
 speaker-test -c2 -l1
 ```
