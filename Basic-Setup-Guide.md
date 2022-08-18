@@ -64,9 +64,9 @@ TICK_TIME: ALL
 --------------------
 ```
 ### Edit `/etc/asound.conf`. (It may or may not already exist.)
-Choose the highest supported `FORMAT` and desired sampling rate.
+*Choose the highest supported `FORMAT` and desired sampling rate.*
 
-Avoid resampling choosing `44100` if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.
+*Avoid resampling choosing `44100` if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.*
 
 Add:
 ```
@@ -85,7 +85,7 @@ defaults.pcm.dmix.format S32_LE
 ### Resampling
 *Skip this if don't* ***need*** *to resample.*
 
-If you ***must*** for *whatever reason* resample install higher quality sample rate converters with: 
+Install higher quality sample rate converters with: 
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
@@ -97,9 +97,9 @@ Choose which sample rate converter to use by adding this to `/etc/asound.conf`:
 ```
 defaults.pcm.rate_converter speexrate_medium
 ```
-`speexrate_medium` is a good default. Lower spec devices and SBC's may struggle with `speexrate_best`.
+*`speexrate_medium` is a good default. Lower spec devices and SBC's may struggle with `speexrate_best`.*
 ### Test it
-This will play a noise test tone to verify everything is configured correctly.
+*This will play a noise test tone to verify everything is configured correctly.*
 
  ***Turn your volume down to a reasonable level 1st!!!***
 ```
@@ -109,7 +109,7 @@ speaker-test -c2 -l1
 
 ### Edit `/etc/raspotify/conf`
 
-`librespot` doesn't care about the endianness (the `LE` or `BE` at the end) it will take care of that for us.
+*`librespot` doesn't care about the endianness (the `LE` or `BE` at the end) it will take care of that for us.*
 
 To set the format change:
 ```
