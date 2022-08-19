@@ -86,7 +86,7 @@ defaults.pcm.dmix.rate 44100
 defaults.pcm.dmix.format S32_LE
 ```
 ## Resampling
-*Skip this if don't* ***need*** *to resample.*
+*Skip this if don't* **need** *to resample.*
 
 ### Install higher quality sample rate converters: 
 ```
