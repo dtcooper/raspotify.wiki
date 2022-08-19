@@ -2,14 +2,15 @@
 
 armhf, arm64 and amd64 builds are provided. [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0)
 ###
+#
 **This is a very basic guide that assumes a clean headless Debian install.**
 
 These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
 
-You probably shouldn't follow these instructions on desktop systems. 
+*You probably shouldn't follow these instructions on desktop systems.* 
 
-If following these instructions breaks your system you get to keep the debris. 
-###
+*If following these instructions breaks your system you get to keep the debris.* 
+#
 ## Install
 ```
 sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
@@ -42,7 +43,7 @@ card 2: DAC [JDS Labs Element DAC], device 1: USB Audio [USB Audio #1]
 ```
 aplay -Dhw:"your DACs actual card #" --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
 ```
-For Example:
+For example:
 ```
 aplay -Dhw:0 --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
 ```
@@ -84,23 +85,24 @@ defaults.pcm.card 2
 defaults.pcm.dmix.rate 44100
 defaults.pcm.dmix.format S32_LE
 ```
-### Resampling
+## Resampling
 *Skip this if don't* ***need*** *to resample.*
 
-Install higher quality sample rate converters: 
+### Install higher quality sample rate converters: 
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
-List the available sample rate converters:
+### List the available sample rate converters:
 ```
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
-Choose which sample rate converter to use by adding this to `/etc/asound.conf`:
+### Choose which sample rate converter:
+Edit `/etc/asound.conf`, add:
 ```
 defaults.pcm.rate_converter speexrate_medium
 ```
 *`speexrate_medium` is a good default. Lower spec devices and SBC's may struggle with `speexrate_best`.*
-### Test it
+## Test it
 *This will play a noise test tone to verify everything is configured correctly.*
 
  ***Turn your volume down to a reasonable level 1st!!!***
