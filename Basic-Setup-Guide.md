@@ -97,7 +97,13 @@ sudo apt install -y --no-install-recommends libasound2-plugins
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
 ### Choose a sample rate converter:
-Edit `/etc/asound.conf`, add:
+Edit `/etc/asound.conf`:
+
+Add:
+```
+defaults.pcm.rate_converter "the actual converter you want"
+```
+For example:
 ```
 defaults.pcm.rate_converter speexrate_medium
 ```
