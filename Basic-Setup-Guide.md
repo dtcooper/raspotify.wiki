@@ -4,7 +4,9 @@ armhf, arm64 and amd64 builds are provided. [Support for ARMv6 (Pi v1 and Pi Zer
 ###
 **This is a very basic guide that assumes a clean headless Debian install.**
 
-It will install and configure Raspotify and will reconfigure system wide audio settings.
+These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
+
+You probably shouldn't follow these instructions on desktop systems. 
 
 If following these instructions breaks your system you get to keep the debris. 
 ###
@@ -66,7 +68,7 @@ TICK_TIME: ALL
 ### Edit `/etc/asound.conf`. (It may or may not already exist.)
 *Choose the highest supported `FORMAT` and desired sampling rate.*
 
-*Avoid resampling choosing `44100` if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.*
+*Avoid resampling by choosing `44100`, if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.*
 
 Add:
 ```
@@ -85,11 +87,11 @@ defaults.pcm.dmix.format S32_LE
 ### Resampling
 *Skip this if don't* ***need*** *to resample.*
 
-Install higher quality sample rate converters with: 
+Install higher quality sample rate converters: 
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
-List the available sample rate converters with:
+List the available sample rate converters:
 ```
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
