@@ -1,13 +1,13 @@
-**Raspotify is built on and for Debian Stable and requires Debian Stable or a Debian Stable based/compatible OS.**
+[**Raspotify is built on and for Debian Stable**](https://github.com/dtcooper/raspotify#readme) and [**requires Debian Stable or a Debian Stable based/compatible OS.**](https://github.com/dtcooper/raspotify#dependencies)
 
-armhf, arm64 and amd64 builds are provided. [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0)
+[armhf, arm64 and amd64 builds are provided.](https://github.com/dtcooper/raspotify#installation) [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0)
 ###
 #
 **This is a very basic guide that assumes a clean headless Debian install.**
 
 These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
 
-*You probably shouldn't follow these instructions on desktop systems.* 
+[*You probably shouldn't follow these instructions on desktop systems.*](https://github.com/dtcooper/raspotify#readme) 
 
 *If following these instructions breaks your system you get to keep the debris.* 
 #
@@ -131,7 +131,7 @@ To set the format change:
 To:
 ```
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
-LIBRESPOT_FORMAT="the actual format you want"
+LIBRESPOT_FORMAT="match the audio output format"
 ```
 For example:
 ```
