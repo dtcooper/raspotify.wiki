@@ -68,7 +68,9 @@ BUFFER_BYTES: [128 1048576]
 TICK_TIME: ALL
 --------------------
 ```
-### Edit `/etc/asound.conf`. (It may or may not already exist.)
+### Edit `/etc/asound.conf`:
+It may or may not already exist.
+   
 *Choose the highest supported `FORMAT` and desired sampling rate.*
 
 *Avoid resampling by choosing `44100`, if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.*
@@ -88,7 +90,7 @@ defaults.pcm.dmix.rate 44100
 defaults.pcm.dmix.format S32_LE
 ```
 ## Resampling
-*Skip this if don't* **need** *to resample.*
+*Skip this if you don't* **need** *to resample.*
 
 ### Install higher quality sample rate converters: 
 ```
