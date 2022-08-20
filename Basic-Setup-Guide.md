@@ -1,16 +1,16 @@
 [**Raspotify is built on and for Debian Stable**](https://github.com/dtcooper/raspotify#readme) and [**requires Debian Stable or a Debian Stable based/compatible OS.**](https://github.com/dtcooper/raspotify#dependencies)
 
 [armhf, arm64 and amd64 builds are provided.](https://github.com/dtcooper/raspotify#installation) [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0)
-###
-#
-**This is a very basic guide that assumes a clean headless Debian install.**
 
-These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
+**This is a very basic guide that assumes you're starting from a fresh [Debian Stable Minimal Server](https://www.debian.org/CD/netinst/#netinst-stable) or [Raspberry Pi OS Lite (Stable)](https://www.raspberrypi.com/software/operating-systems/) install.**
 
-[*You probably shouldn't follow these instructions on desktop systems.*](https://github.com/dtcooper/raspotify#readme) 
+*These instructions will install and configure Raspotify and will reconfigure system wide audio settings.*
 
-*If following these instructions breaks your system you get to keep the debris.* 
-#
+## Disclaimer
+[*You probably shouldn't follow these instructions on desktop systems...*](https://github.com/dtcooper/raspotify#readme)
+
+**If following these instructions breaks your system you get to keep the debris.**
+
 ## Install
 ```
 sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
