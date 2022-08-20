@@ -32,11 +32,11 @@ card 0: Generic [HD-Audio Generic], device 7: HDMI 1 [HDMI 1]
 card 0: Generic [HD-Audio Generic], device 8: HDMI 2 [HDMI 2]
   Subdevices: 1/1
   Subdevice #0: subdevice #0
-card 2: DAC [JDS Labs Element DAC], device 0: USB Audio [USB Audio]
+card 0: Generic [HD-Audio Generic], device 9: HDMI 3 [HDMI 3]
   Subdevices: 1/1
   Subdevice #0: subdevice #0
-card 2: DAC [JDS Labs Element DAC], device 1: USB Audio [USB Audio #1]
-  Subdevices: 1/1
+card 1: D10s [D10s], device 0: USB Audio [USB Audio]
+  Subdevices: 0/1
   Subdevice #0: subdevice #0
 ```
 ### Find your audio card's supported formats and bit-depths:
@@ -45,24 +45,26 @@ aplay -Dhw:"your DACs actual card #" --dump-hw-params /usr/share/sounds/alsa/Fro
 ```
 For example:
 ```
-aplay -Dhw:0 --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
+aplay -Dhw:1 --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
 ```
 Example output:
 ```
+HW Params of device "hw:1":
+--------------------
 ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
-FORMAT:  S16_LE S24_3LE S24_LE S32_LE
+FORMAT:  S32_LE SPECIAL DSD_U32_BE
 SUBFORMAT:  STD
-SAMPLE_BITS: [16 32]
-FRAME_BITS: [32 64]
+SAMPLE_BITS: 32
+FRAME_BITS: 64
 CHANNELS: 2
-RATE: [8000 192000]
-PERIOD_TIME: (166 8192000]
-PERIOD_SIZE: [32 65536]
-PERIOD_BYTES: [256 524288]
-PERIODS: [2 4096]
-BUFFER_TIME: (333 16384000]
-BUFFER_SIZE: [64 131072]
-BUFFER_BYTES: [256 524288]
+RATE: [44100 384000]
+PERIOD_TIME: [125 1486078)
+PERIOD_SIZE: [8 65536]
+PERIOD_BYTES: [64 524288]
+PERIODS: [2 1024]
+BUFFER_TIME: (41 2972155)
+BUFFER_SIZE: [16 131072]
+BUFFER_BYTES: [128 1048576]
 TICK_TIME: ALL
 --------------------
 ```
@@ -80,8 +82,8 @@ defaults.pcm.dmix.format "the actual format you want"
 ```
 For example:
 ```
-defaults.ctl.card 2
-defaults.pcm.card 2
+defaults.ctl.card 1
+defaults.pcm.card 1
 defaults.pcm.dmix.rate 44100
 defaults.pcm.dmix.format S32_LE
 ```
