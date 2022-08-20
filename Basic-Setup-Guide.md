@@ -92,7 +92,7 @@ defaults.pcm.dmix.format S32_LE
 ## Resampling
 *Skip this if you don't* **need** *to resample.*
 
-### Install higher quality sample rate converters: 
+### Install higher quality sample rate converters
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
@@ -100,7 +100,7 @@ sudo apt install -y --no-install-recommends libasound2-plugins
 ```
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
-### Choose a sample rate converter:
+### Choose a sample rate converter
 *Edit `/etc/asound.conf`*
 
 Add:
