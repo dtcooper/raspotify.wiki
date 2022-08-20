@@ -96,7 +96,7 @@ defaults.pcm.dmix.format S32_LE
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
-### List the available sample rate converters
+### List available sample rate converters
 ```
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
