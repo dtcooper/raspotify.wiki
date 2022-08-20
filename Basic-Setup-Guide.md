@@ -16,7 +16,7 @@ These instructions will install and configure Raspotify and will reconfigure sys
 sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
 ```
 ## Configure Output
-### List audio cards:
+### List audio cards
 ```
 aplay -l
 ```
@@ -39,7 +39,7 @@ card 1: D10s [D10s], device 0: USB Audio [USB Audio]
   Subdevices: 0/1
   Subdevice #0: subdevice #0
 ```
-### Find your audio card's supported formats and bit-depths:
+### Find your audio card's supported formats and bit-depths
 ```
 aplay -Dhw:"your DACs actual card #" --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
 ```
@@ -68,7 +68,7 @@ BUFFER_BYTES: [128 1048576]
 TICK_TIME: ALL
 --------------------
 ```
-### Edit `/etc/asound.conf`:
+### Edit `/etc/asound.conf`
 It may or may not already exist.
    
 *Choose the highest supported `FORMAT` and desired sampling rate.*
@@ -96,12 +96,12 @@ defaults.pcm.dmix.format S32_LE
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
-### List the available sample rate converters:
+### List the available sample rate converters
 ```
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
 ### Choose a sample rate converter:
-Edit `/etc/asound.conf`:
+*Edit `/etc/asound.conf`*
 
 Add:
 ```
