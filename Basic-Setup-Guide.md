@@ -154,7 +154,7 @@ LIBRESPOT_BITRATE="320"
 ```
 ## Spotify credentials
 
-Unless you have disable zeroconf (mDNS) discovery, `librespot` does not need your Spotify credentials, zeroconf with take care of authentication.
+Unless you have disabled zeroconf (mDNS) discovery, `librespot` does not need your Spotify credentials, zeroconf with take care of authentication.
 
 However if you have disabled discovery for whatever reason and you provided your credentials you will also want to enable credential caching so that `librespot` will cache the auth token and not have to login every time you connect. Unless you like nag emails ofc? 
 
