@@ -6,7 +6,7 @@
 
 These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
 
-It will **NOT** explain how to install Debian, use a text editor, set up Raspotify/librespot as a *whatever*-cast source or make you a sandwich.
+It will **NOT** explain how to install Debian, use a text editor, set up Raspotify/`librespot` as a *whatever*-cast source or make you a sandwich.
 
 ## Disclaimer
 [*You should **NOT** follow these instructions on desktop systems. Raspotify is intended to be used on headless systems.*](https://github.com/dtcooper/raspotify#readme)
@@ -176,14 +176,14 @@ To this:
 # LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
 ```
 ## Make Raspotify use tmpfs for `/tmp`
-By default librespot "download buffers" tracks, meaning that it downloads the tracks to disk and plays them from the disk and then deletes them when the track is over. This practice is very common, many other audio frameworks and players do the exact same thing as a disk based tmp cache is easy to use and very resilient. That being said there may be cases where a user may want to minimize disk read/writes.
+By default `librespot` "download buffers" tracks, meaning that it downloads the tracks to disk and plays them from the disk and then deletes them when the track is over. This practice is very common, many other audio frameworks and players do the exact same thing as a disk based tmp cache is easy to use and very resilient. That being said there may be cases where a user may want to minimize disk read/writes.
 
 *If you don't know what this means or understand the ramifications do **NOT** do this.*
 
 To make Raspotify use tmpfs for `/tmp` change this in `/etc/raspotify/conf`:
 
 ```
-# Commenting this out will cause librespot to use a tmpfs so that provided there
+# Commenting this out will cause `librespot` to use a tmpfs so that provided there
 # is enough RAM to hold the track nothing is written to disk but instead to a tmpfs.
 # See https://github.com/dtcooper/raspotify/discussions/567
 # And https://www.kernel.org/doc/html/latest/filesystems/tmpfs.html
