@@ -9,7 +9,7 @@ These instructions will install and configure Raspotify and will reconfigure sys
 It will **NOT** explain how to install Debian, use a text editor, set up Raspotify/librespot as a *whatever*-cast source or make you a sandwich.
 
 ## Disclaimer
-[*You should NOT follow these instructions on desktop systems. Raspotify is intended to be used on headless systems.*](https://github.com/dtcooper/raspotify#readme)
+[*You should **NOT** follow these instructions on desktop systems. Raspotify is intended to be used on headless systems.*](https://github.com/dtcooper/raspotify#readme)
 
 **If following these instructions breaks your system you get to keep all the pieces.**
 
