@@ -72,6 +72,8 @@ TICK_TIME: ALL
 ```
 ### Edit `/etc/asound.conf`
 It may or may not already exist.
+
+*If it does exist it means that either you or some random package or script has created it at some point in the past, as it does not exist by default on a clean Debian install.*  
    
 *Choose the highest supported `FORMAT` and desired sampling rate.*
 
