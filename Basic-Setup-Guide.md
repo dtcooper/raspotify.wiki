@@ -150,3 +150,26 @@ To:
 # Bitrate (kbps) {96|160|320}. Defaults to 160.
 LIBRESPOT_BITRATE="320"
 ```
+## Spotify credentials
+
+Unless you have disable zeroconf (mDNS) discovery, `librespot` does not need your Spotify credentials, zeroconf with take care of authentication.
+
+However if you have disabled discovery for whatever reason and you provided your credentials you will also want to enable credential caching so that `librespot` will cache the auth token and not have to login every time you connect. Unless you like nag emails ofc? 
+
+To enable credential caching change this in `/etc/raspotify/conf`:
+
+```
+# Disable caching of credentials.
+# Caching of credentials is not necessary so long as
+# LIBRESPOT_DISABLE_DISCOVERY is not set.
+LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
+```
+
+To this:
+
+```
+# Disable caching of credentials.
+# Caching of credentials is not necessary so long as
+# LIBRESPOT_DISABLE_DISCOVERY is not set.
+# LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
+```
