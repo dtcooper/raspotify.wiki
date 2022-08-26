@@ -207,7 +207,7 @@ sudo systemctl restart raspotify
 ```
 ## Revert Everything
 
-Completely uninstall Raspotify
+Completely uninstall Raspotify:
 ```
 sudo apt purge -y raspotify
 ```
