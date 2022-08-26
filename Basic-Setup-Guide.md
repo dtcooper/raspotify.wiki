@@ -11,7 +11,7 @@ It will **NOT** explain how to install Debian, use a text editor, set up Raspoti
 ## Disclaimer
 [*You should not follow these instructions on desktop systems. Raspotify is intended to be used on headless systems.*](https://github.com/dtcooper/raspotify#readme)
 
-**If following these instructions breaks your system you get to keep the debris.**
+**If following these instructions breaks your system you get to keep all the pieces.**
 
 ## Install
 ```
