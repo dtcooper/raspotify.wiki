@@ -211,15 +211,15 @@ Completely uninstall Raspotify
 ```
 sudo apt purge -y raspotify
 ```
-Remove the repo
+Remove the repo:
 ```
 sudo rm -f /etc/apt/sources.list.d/raspotify.list
 ```
-Delete the repo's key
+Delete the repo's key:
 ```
 sudo rm -f /usr/share/keyrings/raspotify_key.asc 
 ```
-Delete `/etc/asound.conf`
+Delete `/etc/asound.conf`:
 ```
 sudo rm -f /etc/asound.conf
 ```
