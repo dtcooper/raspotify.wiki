@@ -219,7 +219,7 @@ Delete the repo's key
 ```
 sudo rm -f /usr/share/keyrings/raspotify_key.asc 
 ```
-Delete /etc/asound.conf
+Delete `/etc/asound.conf`
 ```
 sudo rm -f /etc/asound.conf
 ```
