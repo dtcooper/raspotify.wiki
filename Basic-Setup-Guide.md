@@ -4,10 +4,12 @@
 
 **This is a very basic guide that assumes you're starting from a fresh [Debian Stable Minimal Server](https://www.debian.org/CD/netinst/#netinst-stable) or [Raspberry Pi OS Lite (Stable)](https://www.raspberrypi.com/software/operating-systems/) install.**
 
-*These instructions will install and configure Raspotify and will reconfigure system wide audio settings.*
+These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
+
+It will **NOT** explain how to install Debian, use a text editor, set up Raspotify/librespot as a *whatever*-cast source or make you a sandwich.
 
 ## Disclaimer
-[*You probably shouldn't follow these instructions on desktop systems...*](https://github.com/dtcooper/raspotify#readme)
+[*You should not follow these instructions on desktop systems. Raspotify is intended to be used on headless systems.*](https://github.com/dtcooper/raspotify#readme)
 
 **If following these instructions breaks your system you get to keep the debris.**
 
