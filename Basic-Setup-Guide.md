@@ -26,7 +26,7 @@ wget https://raw.githubusercontent.com/dtcooper/raspotify/master/asound_conf_set
 chmod +x asound_conf_setup.py
 ```
 ```
-sudo asound_conf_setup.py
+sudo ./asound_conf_setup.py
 ```
 Follow the prompts.
 
