@@ -20,10 +20,7 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ## Configure Output
 ## The Easy Way
 ```
-wget https://raw.githubusercontent.com/dtcooper/raspotify/master/asound_conf_setup.py
-```
-```
-chmod +x asound_conf_setup.py
+wget https://dtcooper.github.io/raspotify/asound_conf_setup.py
 ```
 ```
 sudo ./asound_conf_setup.py
