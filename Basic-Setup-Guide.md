@@ -18,6 +18,19 @@ It will **NOT** explain how to install Debian, use a text editor, set up Raspoti
 sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
 ```
 ## Configure Output
+## The Easy Way
+```
+wget https://raw.githubusercontent.com/dtcooper/raspotify/master/asound_conf_setup.py
+```
+```
+chmod +x asound_conf_setup.py
+```
+```
+sudo asound_conf_setup.py
+```
+Follow the prompts.
+
+## The Hard Way
 ### List audio cards
 ```
 aplay -l
