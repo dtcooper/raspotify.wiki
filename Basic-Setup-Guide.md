@@ -30,7 +30,7 @@ sudo asound_conf_setup.py
 ```
 Follow the prompts.
 
-Skip ahead to [Configure Librespot](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot)
+Skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
 
 ## The Hard Way
 ### List audio cards
