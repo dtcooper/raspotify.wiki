@@ -18,13 +18,13 @@ It will **NOT** explain how to install Debian, use a text editor, set up Raspoti
 sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
 ```
 ## Configure Output
-## The Easy Way
+### The Easy Way
 ```
 wget -q https://dtcooper.github.io/raspotify/asound_conf_setup.py && chmod +x asound_conf_setup.py && sudo ./asound_conf_setup.py && rm -rf asound_conf_setup.py
 ```
 Follow the prompts, take note of the Format that was used, and skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
 
-## The Hard Way
+### The Hard Way
 ### List audio cards
 ```
 aplay -l
