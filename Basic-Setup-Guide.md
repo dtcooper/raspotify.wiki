@@ -22,9 +22,7 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ```
 wget -q https://dtcooper.github.io/raspotify/asound_conf_setup.py && chmod +x asound_conf_setup.py && sudo ./asound_conf_setup.py && rm -rf asound_conf_setup.py
 ```
-Follow the prompts.
-
-Skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
+Follow the prompts, take note of the Format that was used, and skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
 
 ## The Hard Way
 ### List audio cards
