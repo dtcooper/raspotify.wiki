@@ -1,6 +1,6 @@
 ### [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0)
 
-[Newer versions of Raspotify will not run on ARMv6 devices](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0#commitcomment-66770920).
+**Newer versions of Raspotify will NOT run on ARMv6 devices.**
 
 [0.31.8.1](https://github.com/dtcooper/raspotify/releases/tag/0.31.8.1) was the last version to be built with ARMv6 support.
 
