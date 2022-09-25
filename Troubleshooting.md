@@ -23,51 +23,7 @@ Have you tried turning the volume up using the command `alsamixer`?
 
 > *My Raspberry Pi does not use my sound card/device!*
 
-Well, 1st let's find your card/device (DAC) with `aplay`.
-
-`aplay -l` should output something that looks like this:
-
-```
-**** List of PLAYBACK Hardware Devices ****
-card 0: Generic [HD-Audio Generic], device 3: HDMI 0 [HDMI 0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: Generic [HD-Audio Generic], device 7: HDMI 1 [HDMI 1]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: Generic [HD-Audio Generic], device 8: HDMI 2 [HDMI 2]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: DAC [JDS Labs Element DAC], device 0: USB Audio [USB Audio]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 2: DAC [JDS Labs Element DAC], device 1: USB Audio [USB Audio #1]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-```
-
-Now edit `/etc/asound.conf`. (It may or may not already exist.)
-
-Add:
-
-```
-defaults.ctl.card <your DAC's card #>
-defaults.pcm.card <your DAC's card #>
-```
-
-In the example above the DAC's card # is 2 so:
-
-```
-defaults.ctl.card 2
-defaults.pcm.card 2
-```
-Now you can test it out with:
-
-```
-speaker-test -c2 -l1
-```
-
-If you hear noise you're good to go. Your DAC is configured as the default sound device.
+See [The Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide)
 
 ## Bit-perfect?
 
@@ -87,73 +43,7 @@ That PCM has to be re-quantized back into an integer format for playback on most
 
 The higher the bit depth the lower the quantization noise.
 
-So we want `librespot` to output the highest bit-depth your DAC supports to get the highest quality sound possible.
-
-To find out our example DAC's supported formats we're going to take the card # from above and use `aplay` again:
-
-```
-aplay -Dhw:2 --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
-```
-
-That should output something that looks kinda like this:
-
-```
-ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
-FORMAT:  S16_LE S24_3LE S24_LE S32_LE
-SUBFORMAT:  STD
-SAMPLE_BITS: [16 32]
-FRAME_BITS: [32 64]
-CHANNELS: 2
-RATE: [8000 192000]
-PERIOD_TIME: (166 8192000]
-PERIOD_SIZE: [32 65536]
-PERIOD_BYTES: [256 524288]
-PERIODS: [2 4096]
-BUFFER_TIME: (333 16384000]
-BUFFER_SIZE: [64 131072]
-BUFFER_BYTES: [256 524288]
-TICK_TIME: ALL
---------------------
-```
-
-What we care about is `FORMAT` and `RATE`.
-
-If the device supports a sampling rate (`RATE`) of 44100 we want to use that to avoid resampling. If not it will more than likely support 48000.
-
-The example card does support 44100. (`[8000 192000]` is a range)
-
-So in our `/etc/asound.conf` we want to add:
-
-```
-defaults.pcm.dmix.rate 44100
-defaults.pcm.dmix.format S32_LE
-
-```
-
-All together our example `/etc/asound.conf` looks like this:
-
-```
-defaults.ctl.card 2
-defaults.pcm.card 2
-defaults.pcm.dmix.rate 44100
-defaults.pcm.dmix.format S32_LE
-``` 
-
-`librespot` doesn't care about the endianness (the `LE` or `BE` at the end) it will take care of that for us.
-
-To set the format to `S32_LE` change:
-
-```
-# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
-#LIBRESPOT_FORMAT="S16"
-```
-
-To:
-
-```
-# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
-LIBRESPOT_FORMAT="S32"
-```
+See [The Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide) 
 
 If you want to get really crazy you can disable volume normalization and volume control and set the initial volume to 100 to approximate bit-perfect as much as possible by uncommenting:
 ```
