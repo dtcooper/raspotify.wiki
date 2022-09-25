@@ -23,7 +23,7 @@ Have you tried turning the volume up using the command `alsamixer`?
 
 > *My Raspberry Pi does not use my sound card/device!*
 
-See [The Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide)
+See [The Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide).
 
 ## Bit-perfect?
 
@@ -43,7 +43,7 @@ That PCM has to be re-quantized back into an integer format for playback on most
 
 The higher the bit depth the lower the quantization noise.
 
-See [The Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide) 
+See [The Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide). 
 
 If you want to get really crazy you can disable volume normalization and volume control and set the initial volume to 100 to approximate bit-perfect as much as possible by uncommenting:
 ```
