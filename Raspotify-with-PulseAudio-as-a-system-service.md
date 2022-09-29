@@ -69,7 +69,9 @@ Next, we need to enable the network TCP transport module:
     load-module module-native-protocol-tcp auth-ip-acl=192.168.1.0/24
     load-module module-zeroconf-publish
 
-We are using `auth-ip-acl` to control who can connect to the server. There are other [access control options](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Modules/#module-native-protocol-unixtcp).
+We are using `auth-ip-acl` to control who can connect to the server. This loads the TCP module for PulseAudio, configuring it to accept connections without authentication and only from the 192.168.1.0/24 subnet. You will want to replace this value with the subnet or IP address from which you will be connecting. It is possible to allow connections from absolutely anywhere, but beware that you should only do so if the nature of your network prevents unauthorized access.
+
+There are other [access control options](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Modules/#module-native-protocol-unixtcp).
 
 Also, in **/etc/pulse/system.pa**, we will set:
 
