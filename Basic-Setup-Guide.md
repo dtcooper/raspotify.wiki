@@ -24,9 +24,15 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 sudo apt update && sudo apt install -y --no-install-recommends libasound2-plugins
 ```
 #### Install [asound-conf-wizard](https://github.com/JasonLG1979/asound-conf-wizard)
+If you have added the Raspotify repo:
 ```
 sudo apt update && sudo apt install -y asound-conf-wizard
 ```
+If not the latest asound-conf-wizard builds can be found here:
+
+* [asound-conf-wizard-latest_armhf.deb](https://dtcooper.github.io/raspotify/asound-conf-wizard-latest_armhf.deb)
+* [asound-conf-wizard-latest_arm64.deb](https://dtcooper.github.io/raspotify/asound-conf-wizard-latest_arm64.deb)
+* [asound-conf-wizard-latest_amd64.deb](https://dtcooper.github.io/raspotify/asound-conf-wizard-latest_amd64.deb)
 
 #### Run asound-conf-wizard
 ```
