@@ -21,11 +21,11 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ### The Easy Way
 #### Optionally Install higher quality sample rate converters
 ```
-sudo apt install -y --no-install-recommends libasound2-plugins
+sudo apt update && sudo apt install -y --no-install-recommends libasound2-plugins
 ```
 #### Install [asound-conf-wizard](https://github.com/JasonLG1979/asound-conf-wizard)
 ```
-curl -sL https://dtcooper.github.io/raspotify/awiz-install.sh | sh
+sudo apt update && sudo apt install -y asound-conf-wizard
 ```
 
 #### Run asound-conf-wizard
