@@ -19,13 +19,23 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ```
 ## Configure Output
 ### The Easy Way
+#### Optionally Install higher quality sample rate converters
 ```
-wget -q https://dtcooper.github.io/raspotify/asound_conf_setup.py && chmod +x asound_conf_setup.py && sudo ./asound_conf_setup.py && rm -rf asound_conf_setup.py
+sudo apt install -y --no-install-recommends libasound2-plugins
+```
+#### Install [asound-conf-wizard](https://github.com/JasonLG1979/asound-conf-wizard)
+```
+curl -sL https://dtcooper.github.io/raspotify/awiz-install.sh | sh
+```
+
+#### Run asound-conf-wizard
+```
+sudo awiz
 ```
 Follow the prompts, take note of the Format that was used, and skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
 
 ### The Hard Way
-### List audio cards
+#### List audio cards
 ```
 aplay -l
 ```
@@ -48,7 +58,7 @@ card 1: D10s [D10s], device 0: USB Audio [USB Audio]
   Subdevices: 0/1
   Subdevice #0: subdevice #0
 ```
-### Find your audio card's supported formats and bit-depths
+#### Find your audio card's supported formats and bit-depths
 ```
 aplay -Dhw:"your DACs actual card #" --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
 ```
@@ -77,7 +87,7 @@ BUFFER_BYTES: [128 1048576]
 TICK_TIME: ALL
 --------------------
 ```
-### Edit `/etc/asound.conf`
+#### Edit `/etc/asound.conf`
 It may or may not already exist.
 
 *If it does exist it means that either you or some random package or script has created it at some point in the past, as it does not exist by default on a clean Debian install.*  
@@ -100,18 +110,18 @@ defaults.pcm.card 1
 defaults.pcm.dmix.rate 44100
 defaults.pcm.dmix.format S32_LE
 ```
-## Resampling
+#### Resampling
 *Skip this if you don't* **need** *to resample.*
 
-### Install higher quality sample rate converters
+###### Install higher quality sample rate converters
 ```
 sudo apt install -y --no-install-recommends libasound2-plugins
 ```
-### List available sample rate converters
+###### List available sample rate converters
 ```
 echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
 ```
-### Choose a sample rate converter
+###### Choose a sample rate converter
 *Edit `/etc/asound.conf`*
 
 Add:
@@ -123,7 +133,7 @@ For example:
 defaults.pcm.rate_converter speexrate_medium
 ```
 *`speexrate_medium` is a good default. Lower spec devices and SBC's may struggle with `speexrate_best`.*
-## Test it
+###### Test it
 *This will play a noise test tone to verify everything is configured correctly.*
 
  ***Turn your volume down to a reasonable level 1st!!!***
