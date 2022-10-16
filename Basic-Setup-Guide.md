@@ -232,9 +232,9 @@ sudo systemctl restart raspotify
 ```
 ## Revert Everything
 
-Completely uninstall Raspotify:
+Completely uninstall Raspotify and asound-conf-wizard:
 ```
-sudo apt purge -y raspotify
+sudo apt purge -y raspotify asound-conf-wizard
 ```
 Remove the repo:
 ```
