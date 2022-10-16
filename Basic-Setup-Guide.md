@@ -40,6 +40,8 @@ sudo awiz
 ```
 Follow the prompts, take note of the Format that was used, and skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
 
+A [Glossary of Terms](https://github.com/JasonLG1979/asound-conf-wizard/wiki/Glossary-of-Terms) is available in the `asound-conf-wizard` wiki if you get stuck or have questions on what settings you should pick.
+
 ### The Hard Way
 #### List audio cards
 ```
