@@ -19,7 +19,7 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ```
 ## Configure Output
 ### The Easy Way
-This requires that your output device is *"dmix-able"*, as in it is software mixable via ALSA's dmix plugin. The HDMI ports on Raspberry Pi's are **NOT** *"dmix-able"*.
+This requires your output device to be *"dmix-able"*, as in it is software mixable via ALSA's dmix plugin. The HDMI ports on Raspberry Pi's are **NOT** *"dmix-able"*.
 #### Optionally Install higher quality sample rate converters
 ```
 sudo apt update && sudo apt install -y --no-install-recommends libasound2-plugins
