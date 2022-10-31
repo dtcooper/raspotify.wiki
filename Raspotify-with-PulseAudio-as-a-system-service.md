@@ -1,4 +1,4 @@
-**This Guide is user maintained and may be out of date and/or incomplete.**
+**This guide is user maintained and may be out of date and/or incomplete.**
 
 **The PulseAudio backend is very much "batteries not included" and not offically supported by the Raspotify maintainers.**
 ##
