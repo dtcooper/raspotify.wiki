@@ -1,3 +1,7 @@
+**This Guide is user maintained and may be out of date.**
+
+**The PulseAudio backend is very much "batteries not included" and not offically supported by the Raspotify maintainers.**
+##
 This is a very basic guide on how to set up your Raspberry Pi as a headless unit, running PulseAudio as a system service.
 
 As an extra, we will configure a network audio sink, so you will be able to send audio to your Raspberry Pi and have it play over connected devices.
