@@ -2,7 +2,9 @@
 
 The Raspotify service is set to restart after a 10 sec delay if `librespot` crashes for whatever reason but to avoid an infinite restart loop in the event of misconfiguration or other percipient issues that would spam the systemd logs and could eventually fill up your hard drive (or sd card in the case of a Pi) Raspotify also rate limits those restarts. If the service is restarted more than 5 times in 60 secs it will not auto-restart.
 
-A crash report will be located at `/etc/raspotify/crash_report`. It can be viewed with `sudo cat /etc/raspotify/crash_report`     
+A crash report will be located at `/etc/raspotify/crash_report`.
+
+It can be viewed with `sudo cat /etc/raspotify/crash_report`     
 
 ## Updating from older versions/install issues
 
