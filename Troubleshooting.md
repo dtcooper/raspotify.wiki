@@ -4,7 +4,7 @@ The Raspotify service is set to restart after a 10 sec delay if `librespot` cras
 
 A crash report will be located at `/etc/raspotify/crash_report`.
 
-It can be viewed with `sudo cat /etc/raspotify/crash_report`     
+It can be viewed with `sudo cat /etc/raspotify/crash_report`.     
 
 ## Updating from older versions/install issues
 
