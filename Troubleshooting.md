@@ -4,7 +4,15 @@ The Raspotify service is set to restart after a 10 sec delay if `librespot` cras
 
 A report for the most recent crash will be located at `/etc/raspotify/crash_report`.
 
-It can be viewed with `sudo cat /etc/raspotify/crash_report`.     
+It can be viewed with `sudo cat /etc/raspotify/crash_report`.
+
+## Random stoppages
+
+If librespot stops playing at random moments as if you had pressed the "stop" button, look for `ECONNRESET` errors in your logs. librespot is [not yet able to recover](https://github.com/librespot-org/librespot/discussions/609) from transient connection errors to the Spotify servers automatically.
+
+## Troubleshooting
+
+You can see logs with `journalctl --system _SYSTEMD_UNIT=raspotify.service -b`.
 
 ## Updating from older versions/install issues
 
