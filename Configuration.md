@@ -138,3 +138,4 @@ TMPDIR=/tmp
 After editing restart the daemon by running: `sudo systemctl restart raspotify`
 
 Please see the [Configuration Migration Page](https://github.com/dtcooper/raspotify/wiki/Migration-from-older-versions-to-0.31.4-and-beyond) to learn how to migrate your setting to version 0.31.4+ if upgrading from an older release.
+### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
