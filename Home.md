@@ -7,3 +7,5 @@ Many of these pages are written with Raspberry Pi's in mind but a great deal app
 ***Please do note though that Raspotify only supports Debian >= Bullseye.***
 
 [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/wiki/Raspotify-on-Pi-v1's-and-Pi-Zero-v1.x)
+
+### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
