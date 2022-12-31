@@ -251,3 +251,4 @@ Delete `/etc/asound.conf`:
 ```
 sudo rm -f /etc/asound.conf
 ```
+### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
