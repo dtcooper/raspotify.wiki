@@ -28,3 +28,4 @@ make
 ```
 
 The `.deb` file(s) will be in your project directory.
+### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
