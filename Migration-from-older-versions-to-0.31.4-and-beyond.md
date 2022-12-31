@@ -7,3 +7,5 @@ After you take note of your old config values and/or back your old config to a n
 You can than migrate your settings to the new config.
 
 [`/etc/raspotify/conf`](https://github.com/dtcooper/raspotify/blob/master/raspotify/etc/raspotify/conf) will contain a non-exhaustive list of `librespot` options and flags. If you don't see the option or flag that you normally use you can add it and so long as [it's valid](https://github.com/librespot-org/librespot/wiki/Options) it will work. To avoid name collisions environment variables must be prepended with `LIBRESPOT_`, so option/flag `foo-bar` becomes `LIBRESPOT_FOO_BAR`. If you look at the rest of `/etc/raspotify/conf` it should not be difficult to understand.
+
+### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
