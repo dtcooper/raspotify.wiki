@@ -139,4 +139,4 @@ If librespot stops playing at random moments as if you had pressed the "stop" bu
 
 File an issue, and if we get it sorted, I'll add to this list.
 
-With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
+### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
