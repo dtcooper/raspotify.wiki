@@ -6,13 +6,7 @@ A report for the most recent crash will be located at `/etc/raspotify/crash_repo
 
 It can be viewed with `sudo cat /etc/raspotify/crash_report`.
 
-## Random stoppages
-
-If librespot stops playing at random moments as if you had pressed the "stop" button, look for `ECONNRESET` errors in your logs. librespot is [not yet able to recover](https://github.com/librespot-org/librespot/discussions/609) from transient connection errors to the Spotify servers automatically.
-
-## Troubleshooting
-
-You can see logs with `journalctl --system _SYSTEMD_UNIT=raspotify.service -b`.
+And as always you can see the full logs with `journalctl -u raspotify -b`.
 
 ## Updating from older versions/install issues
 
@@ -137,6 +131,12 @@ To this:
 # LIBRESPOT_DISABLE_CREDENTIAL_CACHE=
 ```
 
+## Random Disconnects/Restarts 
+
+If librespot stops playing at random moments as if you had pressed the "stop" button, look for `ECONNRESET` errors in your logs. librespot is [not yet able to recover](https://github.com/librespot-org/librespot/discussions/609) from transient connection errors to the Spotify servers automatically.
+
 ## Other issues
 
 File an issue, and if we get it sorted, I'll add to this list.
+
+With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
