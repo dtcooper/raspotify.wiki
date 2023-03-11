@@ -228,6 +228,35 @@ To this:
 #TMPDIR=/tmp
 ```
 
+## UFW settings
+If you run UFW on your pi, you'll find that you need to open some ports for it to work.  First, specify the zeroconf port in `/etc/raspotify/conf`:
+```
+LIBRESPOT_ZEROCONF_PORT="65444"
+```
+
+Next, allow ports 5353 UDP and 65444 TCP.  On a network running on the `192.168.11.0/24` space that looks like this
+```
+sudo ufw allow from 192.168.11.0/24 to any port 5353 proto udp
+sudo ufw allow from 192.168.11.0/24 to any port 65444 proto tcp
+```
+
+If you're setting up UFW for the first time, make sure you also allow port 22 for ssh.  If you already use UFW you will have this.
+```
+sudo ufw allow from 192.168.11.0/24 to any port 22 proto tcp
+```
+
+This is what your UFW config might look like if these are the only ports you've opened:
+```
+pi@raspberrypi:~ $ sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       192.168.11.0/24
+5353/udp                   ALLOW       192.168.11.0/24
+65444/tcp                  ALLOW       192.168.11.0/24
+```
+
 ## Wrap it up
 To make sure all changes take effect you must restart the Raspotify service:
 ```
