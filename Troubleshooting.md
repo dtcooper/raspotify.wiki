@@ -6,7 +6,7 @@ A report for the most recent crash will be located at `/etc/raspotify/crash_repo
 
 It can be viewed with `sudo cat /etc/raspotify/crash_report`.
 
-And as always you can see the full logs with `journalctl -u raspotify -b`.
+And as always you can see the full logs with `sudo journalctl -u raspotify -b`.
 
 ## Updating from older versions/install issues
 
