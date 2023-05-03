@@ -22,7 +22,7 @@ LIBRESPOT_ONEVENT="/usr/bin/yourscripthere.sh"
 MY_SECRET_PASSWORD="muhahaha"
 ```
 
-Reload raspotify with `sudo systemctl restart raspotiy.service` and now your script will be called on an every event.
+Reload raspotify with `sudo systemctl restart raspotify.service` and now your script will be called on an every event.
 
 ## Available Events and Variables
 
