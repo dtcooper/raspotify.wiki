@@ -19,7 +19,6 @@ To use this, simply add the following to your config in `/etc/raspotify/conf`:
 LIBRESPOT_ONEVENT="/usr/bin/yourscripthere.sh"
 
 # you can even pass parameters as environment variables, you'll have access to those in your script
-
 MY_SECRET_PASSWORD="muhahaha"
 ```
 
