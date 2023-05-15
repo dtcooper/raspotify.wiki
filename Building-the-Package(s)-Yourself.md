@@ -2,6 +2,14 @@ All that's required is [Docker](https://www.docker.com/) on a \*nix system with
 [git](https://git-scm.com/) and [Make](https://www.gnu.org/software/make/). Packages
 can be built on any amd64 platform that runs docker.
 
+On Debian/Ubuntu you can install git and Make with:
+```bash
+sudo apt-get install git build-essential
+
+```
+
+`clone` and `cd` in.
+
 ```bash
 git clone https://github.com/dtcooper/raspotify
 cd raspotify
