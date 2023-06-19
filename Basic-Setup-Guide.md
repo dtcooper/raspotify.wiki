@@ -20,10 +20,7 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ## Configure Output
 ### The Easy Way
 This requires your output device to be *"dmix-able"*, as in it is software mixable via ALSA's dmix plugin. The HDMI ports on Raspberry Pi's are **NOT** *"dmix-able"*.
-#### Optionally Install higher quality sample rate converters
-```
-sudo apt update && sudo apt install -y --no-install-recommends libasound2-plugins
-```
+
 #### Install [asound-conf-wizard](https://github.com/JasonLG1979/asound-conf-wizard)
 If you have added the Raspotify repo:
 ```
@@ -43,119 +40,78 @@ Follow the prompts, take note of the Format that was used, and skip ahead to [Co
 
 A [Glossary of Terms](https://github.com/JasonLG1979/asound-conf-wizard/wiki/Glossary-of-Terms) is available in the `asound-conf-wizard` wiki if you get stuck or have questions on what settings you should pick.
 
-### The Hard Way
-#### List audio cards
+### The Hard Way (not really anymore...)
+
+As of version [0.43.47](https://github.com/dtcooper/raspotify/blob/master/CHANGELOG.md#04347---2023-06-17) the version of librespot built for Raspotify supports 44.1kHz, and though builtin resampling 48kHz, 88.2kHz and 96kHz.
+
+#### List Compatible device
 ```
-aplay -l
+librespot -d ?
 ```
 Example output:
 ```
-**** List of PLAYBACK Hardware Devices ****
-card 0: Generic [HD-Audio Generic], device 3: HDMI 0 [HDMI 0]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: Generic [HD-Audio Generic], device 7: HDMI 1 [HDMI 1]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: Generic [HD-Audio Generic], device 8: HDMI 2 [HDMI 2]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 0: Generic [HD-Audio Generic], device 9: HDMI 3 [HDMI 3]
-  Subdevices: 1/1
-  Subdevice #0: subdevice #0
-card 1: D10s [D10s], device 0: USB Audio [USB Audio]
-  Subdevices: 0/1
-  Subdevice #0: subdevice #0
-```
-#### Find your audio card's supported formats and bit-depths
-```
-aplay -Dhw:"your DACs actual card #" --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
-```
-For example:
-```
-aplay -Dhw:1 --dump-hw-params /usr/share/sounds/alsa/Front_Right.wav
-```
-Example output:
-```
-HW Params of device "hw:1":
---------------------
-ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
-FORMAT:  S32_LE SPECIAL DSD_U32_BE
-SUBFORMAT:  STD
-SAMPLE_BITS: 32
-FRAME_BITS: 64
-CHANNELS: 2
-RATE: [44100 384000]
-PERIOD_TIME: [125 1486078)
-PERIOD_SIZE: [8 65536]
-PERIOD_BYTES: [64 524288]
-PERIODS: [2 1024]
-BUFFER_TIME: (41 2972155)
-BUFFER_SIZE: [16 131072]
-BUFFER_BYTES: [128 1048576]
-TICK_TIME: ALL
---------------------
-```
-#### Edit `/etc/asound.conf`
-It may or may not already exist.
+	Compatible alsa device(s):
 
-*If it does exist it means that either you or some random package or script has created it at some point in the past, as it does not exist by default on a clean Debian install.*  
-   
-*Choose the highest supported `FORMAT` and desired sampling rate.*
+        --------------------------------------------------------------------
 
-*Avoid resampling by choosing `44100`, if `44100` is in the `RATE` range, otherwise use `48000` or the lowest integer multiple of either.*
+	Device:
 
-Add:
-```
-defaults.ctl.card "your DACs actual card #"
-defaults.pcm.card "your DACs actual card #"
-defaults.pcm.dmix.rate "the actual rate that you want"
-defaults.pcm.dmix.format "the actual format you want"
-```
-For example:
-```
-defaults.ctl.card 1
-defaults.pcm.card 1
-defaults.pcm.dmix.rate 44100
-defaults.pcm.dmix.format S32_LE
-```
-#### Resampling
-*Skip this if you don't* **need** *to resample.*
+		hw:CARD=D10s,DEV=0
 
-###### Install higher quality sample rate converters
-```
-sudo apt install -y --no-install-recommends libasound2-plugins
-```
-###### List available sample rate converters
-```
-echo "$(ls /usr/lib/*/alsa-lib | grep "libasound_module_rate_")" | sed -e "s/^libasound_module_rate_//" -e "s/.so$//"
-```
-###### Choose a sample rate converter
-*Edit `/etc/asound.conf`*
+	Description:
 
-Add:
-```
-defaults.pcm.rate_converter "the actual converter you want"
-```
-For example:
-```
-defaults.pcm.rate_converter speexrate_medium
-```
-*`speexrate_medium` is a good default. Lower spec devices and SBC's may struggle with `speexrate_best`.*
-###### Test it
-*This will play a noise test tone to verify everything is configured correctly.*
+		D10s, USB Audio
+		Direct hardware device without any conversions
 
- ***Turn your volume down to a reasonable level 1st!!!***
-```
-speaker-test -c2 -l1
+	Supported Format & Sample Rate Combinations:
+
+		Format: S32   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+
+	--------------------------------------------------------------------
+
+	Device:
+
+		plughw:CARD=D10s,DEV=0
+
+	Description:
+
+		D10s, USB Audio
+		Hardware device with all software conversions
+
+	Supported Format & Sample Rate Combinations:
+
+		Format: S16   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: S24   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: S24_3 Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: S32   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: F32   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: F64   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+
+	--------------------------------------------------------------------
+
+	Device:
+
+		sysdefault:CARD=D10s
+
+	Description:
+
+		D10s, USB Audio
+		Default Audio Device
+
+	Supported Format & Sample Rate Combinations:
+
+		Format: S16   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: S24   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: S24_3 Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: S32   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: F32   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+		Format: F64   Sample Rate(s): 44.1kHz, 48kHz, 88.2kHz, 96kHz
+
+	--------------------------------------------------------------------
 ```
 ## Configure `librespot`
-
 ### Edit `/etc/raspotify/conf`
-
-*`librespot` doesn't care about the endianness (the `LE` or `BE` at the end) it will take care of that for us.*
-
-To set the format change:
+To set the format, change:
 ```
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
 #LIBRESPOT_FORMAT="S16"
@@ -170,7 +126,39 @@ For example:
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
 LIBRESPOT_FORMAT="S32"
 ```
-If you're not limited by data caps or connection speeds you may also want set the audio quality to 320kbps by changing:
+To set the sampling rate, change:
+```
+# Sample Rate to Resample to {44.1kHz|48kHz|88.2kHz|96kHz}.
+# Defaults to 44.1kHz meaning no resampling.
+# The option does not exist in upstream librespot.
+# DO NOT file a bug with librespot about this.
+#LIBRESPOT_SAMPLE_RATE="44.1kHz"
+```
+To:
+```
+# Sample Rate to Resample to {44.1kHz|48kHz|88.2kHz|96kHz}.
+# Defaults to 44.1kHz meaning no resampling.
+# The option does not exist in upstream librespot.
+# DO NOT file a bug with librespot about this.
+#LIBRESPOT_SAMPLE_RATE="match the audio output sampling rate"
+```
+For example:
+```
+# Sample Rate to Resample to {44.1kHz|48kHz|88.2kHz|96kHz}.
+# Defaults to 44.1kHz meaning no resampling.
+# The option does not exist in upstream librespot.
+# DO NOT file a bug with librespot about this.
+#LIBRESPOT_SAMPLE_RATE="48kHz"
+```
+You may also want to increase the interpolation quality:
+```
+# Interpolation Quality to use if Resampling. {Low|Medium|High}.
+# Defaults to Low.
+# The option does not exist in upstream librespot.
+# DO NOT file a bug with librespot about this.
+#LIBRESPOT_INTERPOLATION_QUALITY="Low"
+```
+If you're not limited by data caps or connection speeds you can also want set the audio quality to 320kbps by changing:
 ```
 # Bitrate (kbps) {96|160|320}. Defaults to 160.
 #LIBRESPOT_BITRATE="160"
