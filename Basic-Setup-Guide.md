@@ -140,7 +140,7 @@ To:
 # Defaults to 44.1kHz meaning no resampling.
 # The option does not exist in upstream librespot.
 # DO NOT file a bug with librespot about this.
-#LIBRESPOT_SAMPLE_RATE="match the audio output sampling rate"
+LIBRESPOT_SAMPLE_RATE="match the audio output sampling rate"
 ```
 For example:
 ```
@@ -148,7 +148,7 @@ For example:
 # Defaults to 44.1kHz meaning no resampling.
 # The option does not exist in upstream librespot.
 # DO NOT file a bug with librespot about this.
-#LIBRESPOT_SAMPLE_RATE="48kHz"
+LIBRESPOT_SAMPLE_RATE="48kHz"
 ```
 You may also want to increase the interpolation quality:
 ```
@@ -156,7 +156,7 @@ You may also want to increase the interpolation quality:
 # Defaults to Low.
 # The option does not exist in upstream librespot.
 # DO NOT file a bug with librespot about this.
-#LIBRESPOT_INTERPOLATION_QUALITY="Low"
+LIBRESPOT_INTERPOLATION_QUALITY="High"
 ```
 If you're not limited by data caps or connection speeds you can also want set the audio quality to 320kbps by changing:
 ```
