@@ -86,6 +86,25 @@ Example output:
 ```
 ## Configure `librespot`
 ### Edit `/etc/raspotify/conf`
+
+If you want to use an output other then the system default, change:
+```
+# Audio device to use, use `librespot --device ?` to list options.
+# Defaults to the system's default.
+#LIBRESPOT_DEVICE="default"
+```
+To:
+```
+# Audio device to use, use `librespot --device ?` to list options.
+# Defaults to the system's default.
+LIBRESPOT_DEVICE="your output device"
+```
+For example:
+```
+# Audio device to use, use `librespot --device ?` to list options.
+# Defaults to the system's default.
+LIBRESPOT_DEVICE="hw:CARD=D10s,DEV=0"
+```
 To set the format, change:
 ```
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
@@ -125,7 +144,7 @@ For example:
 # DO NOT file a bug with librespot about this.
 LIBRESPOT_SAMPLE_RATE="48kHz"
 ```
-You may also want to increase the interpolation quality:
+You may also want to increase the interpolation quality if you're using a sample rate other than 44.1kHz:
 ```
 # Interpolation Quality to use if Resampling. {Low|Medium|High}.
 # Defaults to Low.
