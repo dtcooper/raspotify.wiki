@@ -2,11 +2,13 @@
 
 [armhf, arm64 and amd64 builds are provided.](https://github.com/dtcooper/raspotify#installation) [Support for ARMv6 (Pi v1 and Pi Zero v1.x) has been dropped.](https://github.com/dtcooper/raspotify/commit/345f15c5d695736db8f90d1acc7e542803db5ca0)
 
-**This is a very basic guide that assumes you're starting from a fresh [Debian Stable Minimal Server](https://www.debian.org/CD/netinst/#netinst-stable) or [Raspberry Pi OS Lite (Stable)](https://www.raspberrypi.com/software/operating-systems/) install.**
+**This is a very basic guide that assumes you're starting from a fresh [Debian Stable Minimal Server](https://www.debian.org/CD/netinst/#netinst-stable) or [Raspberry Pi OS Lite (Stable)](https://www.raspberrypi.com/software/operating-systems/) install, as** [**Raspotify is only intended to be used on headless systems.**](https://github.com/dtcooper/raspotify#readme)
 
-These instructions will install and configure Raspotify and will reconfigure system wide audio settings.
+These instructions will install and configure Raspotify.
 
 It will **NOT** explain how to install Debian, use a text editor, set up Raspotify/`librespot` as a *whatever*-cast source or make you a sandwich.
+
+Make your own sandwich...
 
 ## Disclaimer
 [*You should **NOT** follow these instructions on desktop systems. Raspotify is intended to be used on headless systems.*](https://github.com/dtcooper/raspotify#readme)
@@ -17,34 +19,9 @@ It will **NOT** explain how to install Debian, use a text editor, set up Raspoti
 ```
 sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/install.sh | sh
 ```
-## Configure Output
-### The Easy Way
-This requires your output device to be *"dmix-able"*, as in it is software mixable via ALSA's dmix plugin. The HDMI ports on Raspberry Pi's are **NOT** *"dmix-able"*.
 
-#### Install [asound-conf-wizard](https://github.com/JasonLG1979/asound-conf-wizard)
-If you have added the Raspotify repo:
-```
-sudo apt update && sudo apt install -y asound-conf-wizard
-```
-If not the latest asound-conf-wizard builds can be found here:
-
-* [asound-conf-wizard-latest_armhf.deb](https://dtcooper.github.io/raspotify/asound-conf-wizard-latest_armhf.deb)
-* [asound-conf-wizard-latest_arm64.deb](https://dtcooper.github.io/raspotify/asound-conf-wizard-latest_arm64.deb)
-* [asound-conf-wizard-latest_amd64.deb](https://dtcooper.github.io/raspotify/asound-conf-wizard-latest_amd64.deb)
-
-#### Run asound-conf-wizard
-```
-sudo awiz
-```
-Follow the prompts, take note of the Format that was used, and skip ahead to [Configure `librespot`](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide#configure-librespot).
-
-A [Glossary of Terms](https://github.com/JasonLG1979/asound-conf-wizard/wiki/Glossary-of-Terms) is available in the `asound-conf-wizard` wiki if you get stuck or have questions on what settings you should pick.
-
-### The Hard Way (not really anymore...)
-
-As of version [0.43.47](https://github.com/dtcooper/raspotify/blob/master/CHANGELOG.md#04347---2023-06-17) the version of librespot built for Raspotify supports 44.1kHz, and though builtin resampling 48kHz, 88.2kHz and 96kHz.
-
-#### List Compatible device
+## List Compatible device
+As of Raspotify [0.43.47](https://github.com/dtcooper/raspotify/blob/master/CHANGELOG.md#04347---2023-06-17) the version of librespot built for Raspotify supports 44.1kHz, and though builtin resampling 48kHz, 88.2kHz and 96kHz.
 ```
 librespot -d ?
 ```
@@ -252,9 +229,9 @@ sudo systemctl restart raspotify
 ```
 ## Revert Everything
 
-Completely uninstall Raspotify and asound-conf-wizard:
+Completely uninstall Raspotify:
 ```
-sudo apt purge -y raspotify asound-conf-wizard
+sudo apt purge -y raspotify
 ```
 Remove the repo:
 ```
@@ -263,9 +240,5 @@ sudo rm -f /etc/apt/sources.list.d/raspotify.list
 Delete the repo's key:
 ```
 sudo rm -f /usr/share/keyrings/raspotify_key.asc 
-```
-Delete `/etc/asound.conf`:
-```
-sudo rm -f /etc/asound.conf
 ```
 ### With the exception of fixing typos please do **NOT** edit this or any other Wiki page without at least opening a discussion.
