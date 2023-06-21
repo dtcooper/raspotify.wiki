@@ -120,7 +120,7 @@ For example:
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
 LIBRESPOT_FORMAT="S32"
 ```
-To set the sampling rate, change:
+To set the sampling rate if your device doesn't support 44.1kHz, change:
 ```
 # Sample Rate to Resample to {44.1kHz|48kHz|88.2kHz|96kHz}.
 # Defaults to 44.1kHz meaning no resampling.
