@@ -120,6 +120,24 @@ For example:
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
 LIBRESPOT_FORMAT="S32"
 ```
+If you're not limited by data caps or connection speeds you can also want set the audio quality to 320kbps by changing:
+```
+# Bitrate (kbps) {96|160|320}. Defaults to 160.
+#LIBRESPOT_BITRATE="160"
+```
+To:
+```
+# Bitrate (kbps) {96|160|320}. Defaults to 160.
+LIBRESPOT_BITRATE="320"
+```
+## Resampling
+
+The 1st rule of resampling is; don't resample unless you have to.
+
+Resampling is basically making an educated guess about what should be there, how educated depends on the interpolation algorithm, but none the less, it's still a guess. It will **NEVER** be completely accurate. It will **NEVER** improve the sound quality. It's a matter of how much will it degrade the sound quality.
+
+That being said:
+
 To set the sampling rate if your device doesn't support 44.1kHz, change:
 ```
 # Sample Rate to Resample to {44.1kHz|48kHz|88.2kHz|96kHz}.
@@ -151,16 +169,6 @@ You may also want to increase the interpolation quality if you're using a sample
 # The option does not exist in upstream librespot.
 # DO NOT file a bug with librespot about this.
 LIBRESPOT_INTERPOLATION_QUALITY="High"
-```
-If you're not limited by data caps or connection speeds you can also want set the audio quality to 320kbps by changing:
-```
-# Bitrate (kbps) {96|160|320}. Defaults to 160.
-#LIBRESPOT_BITRATE="160"
-```
-To:
-```
-# Bitrate (kbps) {96|160|320}. Defaults to 160.
-LIBRESPOT_BITRATE="320"
 ```
 ## Spotify credentials
 
