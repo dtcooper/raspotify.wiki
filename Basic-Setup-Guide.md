@@ -19,6 +19,7 @@ sudo apt-get -y install curl && curl -sL https://dtcooper.github.io/raspotify/in
 ```
 
 ## List Compatible device
+### ALSA Backend (default):
 As of Raspotify [0.43.47](https://github.com/dtcooper/raspotify/blob/master/CHANGELOG.md#04347---2023-06-17) the version of librespot built for Raspotify supports 44.1kHz, and though builtin resampling 48kHz, 88.2kHz and 96kHz.
 ```
 librespot -d ?
@@ -84,6 +85,8 @@ Example output:
 
 	--------------------------------------------------------------------
 ```
+### PulseAudio Backend (unsupported):
+Skip this and just use the default.
 ## Configure `librespot`
 ### Edit `/etc/raspotify/conf`
 ### ALSA Backend (default):
