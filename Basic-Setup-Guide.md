@@ -86,7 +86,7 @@ Example output:
 ```
 ## Configure `librespot`
 ### Edit `/etc/raspotify/conf`
-
+### ALSA Backend (default):
 If you want to use an output other then the system default, change:
 ```
 # Audio device to use, use `librespot --device ?` to list options.
@@ -120,7 +120,20 @@ For example:
 # Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
 LIBRESPOT_FORMAT="S32"
 ```
-If you're not limited by data caps or connection speeds you can also want set the audio quality to 320kbps by changing:
+
+### PulseAudio Backend (unsupported):
+Change:
+```
+# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
+#LIBRESPOT_FORMAT="S16"
+```
+To:
+```
+# Output format {F64|F32|S32|S24|S24_3|S16}. Defaults to S16.
+LIBRESPOT_FORMAT="F32"
+```
+### Bitrate:
+If you're not limited by data caps or connection speeds you may also want set the audio quality to 320kbps by changing:
 ```
 # Bitrate (kbps) {96|160|320}. Defaults to 160.
 #LIBRESPOT_BITRATE="160"
@@ -137,6 +150,7 @@ The 1st rule of resampling is; don't resample unless you have to.
 Resampling is basically making an educated guess about what should be there, how educated depends on the interpolation algorithm, but none the less, it's still a guess. It will **NEVER** be completely accurate. It will **NEVER** improve the sound quality. It's a matter of how much will it degrade the sound quality.
 
 That being said:
+### ALSA Backend (default):
 
 To set the sampling rate if your device doesn't support 44.1kHz, change:
 ```
@@ -170,6 +184,9 @@ You may also want to increase the interpolation quality if you're using a sample
 # DO NOT file a bug with librespot about this.
 LIBRESPOT_INTERPOLATION_QUALITY="High"
 ```
+### PulseAudio Backend (unsupported):
+
+The best option is to just set the `LIBRESPOT_FORMAT` to `F32`, leave `LIBRESPOT_SAMPLE_RATE` alone, and let PulseAudio handle format conversion and resampling for you.
 ## Spotify credentials
 
 Unless you have disabled zeroconf (mDNS) discovery, `librespot` does not need your Spotify credentials, zeroconf will take care of authentication.
