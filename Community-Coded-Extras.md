@@ -13,6 +13,10 @@
 ### [spotifypiHome](https://github.com/jgabriel98/spotifypiHome)
 > A multiroom audio/music playback, with spotify connect, airplay and bluetooth support
 ***
+
+### [Gatefold](https://github.com/JamieGoodson/gatefold)  
+> A Display For Raspotify - shows the currently playing Spotify track
+***
   
 ### Disclaimer
 
