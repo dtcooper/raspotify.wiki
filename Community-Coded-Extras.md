@@ -17,6 +17,10 @@
 ### [Gatefold](https://github.com/JamieGoodson/gatefold)  
 > A Display For Raspotify - shows the currently playing Spotify track
 ***
+
+### [PixelArt x Spotify](https://github.com/Pfleiderer-Adrian/PixelArt_x_Spotify)  
+> A Pixel Display For Raspotify - shows the currently album cover on your Pixoo64
+***
   
 ### Disclaimer
 
