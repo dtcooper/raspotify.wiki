@@ -26,23 +26,7 @@ Reload raspotify with `sudo systemctl restart raspotify.service` and now your sc
 
 ## Available Events and Variables
 
-Raspotify uses it's own vendored version of librespot, which means not all events and variables in the upstream repo are available.
-Refer to the implementation to find out what is and what is not available in raspotify.
-
-> ### [`player_event_handler.rs`](https://github.com/JasonLG1979/librespot/blob/8b7147a5a64e36ee5130c980f4a72afa9a32bf16/src/player_event_handler.rs#L38)
->```rust
-> // ...
-> Ok(new_id) => {
->   env_vars.insert("PLAYER_EVENT", "changed".to_string());
->   env_vars.insert("OLD_TRACK_ID", old_id);
->   env_vars.insert("TRACK_ID", new_id);
-> }
-> // ..:
->```
-
-Related information:
-
-[Librespot #1160: Event System overehauled, not yet released](https://github.com/librespot-org/librespot/issues/1160)
+See https://github.com/librespot-org/librespot/wiki/Events
 
 # Example: Turn on Sound System over MQTT
 
